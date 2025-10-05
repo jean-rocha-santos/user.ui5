@@ -1,0 +1,28 @@
+{
+  "xsappname": "comalfauseruser",
+  "tenant-mode": "dedicated",
+  "description": "Security profile of called application",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.ADMIN",
+      "description": "Admin Access"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "Token_Exchange",
+      "description": "UAA",
+      "scope-references": [
+        "uaa.user"
+      ]
+    },
+    {
+      "name": "ADMIN",
+      "description": "Admin Access",
+      "scope-references": [
+        "$XSAPPNAME.ADMIN"
+      ],
+      "attribute-references": []
+    }
+  ]
+}

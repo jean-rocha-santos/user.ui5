@@ -1,0 +1,114 @@
+<mvc:View controllerName="com.alfa.user.user.controller.Users"
+        xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns="sap.ui.table"
+    xmlns:u="sap.ui.unified"
+    xmlns:c="sap.ui.core"
+    xmlns:p="sap.m.plugins"
+
+    >
+<m:Page
+        id="page"
+        
+    >
+    
+    <m:customHeader >
+        <m:Toolbar>
+            <!-- Breadcrumb alinhado à esquerda -->
+            <m:Breadcrumbs>
+                <m:Link text="Trial Home" press="onNavTrialHome" />
+                <m:Link text="9b88c4b5trial" press="onNavSubaccount" />
+                <m:Link text="trial" press="onNavTrial" />
+            </m:Breadcrumbs>
+
+            <!-- Spacer para empurrar o título à direita -->
+            <m:ToolbarSpacer />
+
+            <!-- Título -->
+            
+        </m:Toolbar>
+    </m:customHeader >
+        <m:Toolbar>
+        <m:Title text="Subaccount: trial - Users" level="H2" />
+        <m:ToolbarSpacer />
+        <m:Button text="Create" type="Emphasized" press="handleCreateUser" />
+    </m:Toolbar>
+
+    <!-- LINHA DO SEARCHFIELD -->
+    <m:Toolbar>
+        <m:SearchField
+            width="250px"
+            placeholder="Search"
+            liveChange="onSearch"
+        />
+    </m:Toolbar>
+        <Table
+        id="usersTableId"
+            rows="{/Users}"
+            selectionMode="None"
+            rowMode="Auto"
+        >
+            
+            <columns>
+                <Column resizable="false">
+                    <m:Label text="ID Usuário" />
+                    <template>
+                        <m:Label text="{ID}" />
+                    </template>
+                </Column>
+                <Column resizable="false">
+                    <m:Label text="Nome do usuário" />
+                    <template>
+                        <m:Label text="{name}" />
+                    </template>
+                </Column>
+                <Column resizable="false">
+                    <m:Label text="E-mail" />
+                    <template>
+                        <m:Label text="{email}" />
+                    </template>
+                </Column>
+                <Column resizable="false">
+                    <m:Label text="Status" />
+                    <template>
+                        <m:Label text="{status}" />
+                    </template>
+                </Column>                
+                <Column
+                visible="{ path: 'user>/scopes', formatter: '.formatter.isUserAllowedToEdit'}"
+                    resizable="false"
+                    width="50px"
+                >
+                    <m:Label text="" />
+                    <template>
+                        <m:HBox alignItems="Center" justifyContent="Center">
+                            <c:Icon
+                                size="1rem"
+                                color="#ff0000ff"
+                                press="handleDeleteUser"
+                                src="sap-icon://delete"
+                            />
+                        </m:HBox>
+                    </template>
+                </Column>
+                <Column
+                visible="{ path: 'user>/scopes', formatter: '.formatter.isUserAllowedToEdit'}"
+                    resizable="false"
+                    width="50px"
+                >
+                    <m:Label text="" />
+                    <template>
+                        <m:HBox alignItems="Center" justifyContent="Center">
+                            <c:Icon
+                                size="1rem"
+                                color="#ff0000ff"
+                                press="handleUpdateUser"
+                                src="sap-icon://edit"
+                            />
+                        </m:HBox>
+                    </template>
+                </Column>
+            </columns>
+        </Table>
+    </m:Page>
+</mvc:View>
