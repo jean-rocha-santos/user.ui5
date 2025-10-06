@@ -92,7 +92,7 @@
     "routing": {
       "config": {
         "routerClass": "sap.m.routing.Router",
-        "controlAggregation": "pages",
+        "controlAggregation": "beginColumnPages",
         "controlId": "app",
         "transition": "slide",
         "type": "View",

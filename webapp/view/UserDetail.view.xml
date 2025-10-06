@@ -1,31 +1,31 @@
-<mvc:View controllerName="com.alfa.user.user.controller.UserDetail"
-xmlns:mvc="sap.ui.core.mvc"
+<mvc:View
+    controllerName="com.alfa.user.user.controller.UserDetail"
+    xmlns:mvc="sap.ui.core.mvc"
     xmlns:l="sap.ui.layout"
     xmlns:core="sap.ui.core"
     xmlns="sap.uxap"
     xmlns:m="sap.m"
-    xmlns:f="sap.f"
-    xmlns:form="sap.ui.layout.form"
->
+    xmlns:form="sap.ui.layout.form">
+   
     <ObjectPageLayout>
         <headerTitle>
             <ObjectPageDynamicHeaderTitle>
                 <expandedHeading>
-                    <m:Title text="{UserName}" />
+                    <m:Title text="{user>/name}" />
                 </expandedHeading>
-
+ 
                 <navigationActions>
                     <m:OverflowToolbarButton icon="sap-icon://full-screen" />
-                    <m:OverflowToolbarButton icon="sap-icon://decline" />
+                    <m:OverflowToolbarButton icon="sap-icon://decline" press="navBack" />
                 </navigationActions>
                 <actions>
-                    <m:Button text="Editar" />
-                    <m:Button text="Deletar" />
+                    <m:Button text="Editar" press="onEditUser" />
+                    <m:Button text="Deletar" press="onDeleteUser" />
                     <m:Button text="Copiar" />
                 </actions>
             </ObjectPageDynamicHeaderTitle>
         </headerTitle>
-
+ 
         <headerContent>
             <m:HBox>
                 <m:Avatar
@@ -33,75 +33,43 @@ xmlns:mvc="sap.ui.core.mvc"
                     displayShape="Square"
                     class="sapUiTinyMarginEnd"
                 />
-                <m:VBox>
-                    <m:Label text="Categoria" />
-                    <m:Text text="{Category/CategoryName}" />
+                <m:VBox class="sapUiSmallMarginEnd">
+                    <m:Label text="ID do Usuário" />
+                    <m:Text text="{user>/ID}" />
                 </m:VBox>
-
-                <m:VBox>
-                    <m:Label text="Quantidade por unidade" />
-                    <m:Text text="{QuantityPerUnit}" />
+ 
+                <m:VBox class="sapUiSmallMarginEnd">
+                    <m:Label text="E-mail" />
+                    <m:Text text="{user>/email}" />
                 </m:VBox>
-
-                <m:VBox>
-                    <m:ObjectNumber
-                        number="{
-                                        parts:[{path:'UnitPrice'},{value:'BRL'}],
-                                        type: 'sap.ui.model.type.Currency',
-                                        formatOptions: {showMeasure: false}
-                                    }"
-                        unit="BRL"
-                        state="Success"
-                    />
+ 
+                <m:VBox class="sapUiSmallMarginEnd">
+                    <m:Label text="Status" />
+                    <m:Text text="{user>/status}" />
                 </m:VBox>
             </m:HBox>
         </headerContent>
-
+ 
         <sections>
-            <ObjectPageSection title="Fornecedor">
+            <ObjectPageSection title="Informações do Usuário">
                 <subSections>
                     <ObjectPageSubSection>
                         <blocks>
-                            <form:SimpleForm>
+                            <form:SimpleForm editable="false">
                                 <form:content>
-                                    <m:Label text="Nome da empresa" />
-                                    <m:Text text="{Supplier/CompanyName}" />
-
-                                    <m:Label text="Vendedor" />
-                                    <m:Text text="{Supplier/ContactName}" />
-
-                                    <m:Label text="Endereço" />
-                                    <m:Text text="{Supplier/Address}" />
+                                    <m:Label text="Nome Completo" />
+                                    <m:Text text="{user>/name}" />
+ 
+                                    <m:Label text="E-mail" />
+                                    <m:Text text="{user>/email}" />
+ 
+                                    <m:Label text="Status" />
+                                    <m:Text text="{user>/status}" />
+ 
+                                    <m:Label text="ID" />
+                                    <m:Text text="{user>/ID}" />
                                 </form:content>
                             </form:SimpleForm>
-                        </blocks>
-                    </ObjectPageSubSection>
-                </subSections>
-            </ObjectPageSection>
-
-            <ObjectPageSection title="Pedidos">
-                <subSections>
-                    <ObjectPageSubSection>
-                        <blocks>
-                            <m:Table
-                                growing="true"
-                                growingThreshold="5"
-                                items="{Order_Details}"
-                            >
-                                <m:columns>
-                                    <m:Column />
-                                </m:columns>
-
-                                <m:items>
-                                    <m:ColumnListItem>
-                                        <m:cells>
-                                            <m:ObjectIdentifier
-                                                text="{OrderID}"
-                                            />
-                                        </m:cells>
-                                    </m:ColumnListItem>
-                                </m:items>
-                            </m:Table>
                         </blocks>
                     </ObjectPageSubSection>
                 </subSections>

@@ -1,114 +1,171 @@
-<mvc:View controllerName="com.alfa.user.user.controller.Users"
-        xmlns:mvc="sap.ui.core.mvc"
+<mvc:View
+    controllerName="com.alfa.user.user.controller.Users"
+    xmlns:mvc="sap.ui.core.mvc"
     xmlns:m="sap.m"
-    xmlns="sap.ui.table"
-    xmlns:u="sap.ui.unified"
     xmlns:c="sap.ui.core"
     xmlns:p="sap.m.plugins"
+>
+    <m:Page id="page">
+        <!-- Header com Breadcrumbs e ícones -->
+        <m:customHeader>
+            <m:Toolbar>
+                <m:Breadcrumbs>
+                    <m:Link
+                        text="Trial Home"
+                        press="onNavTrialHome"
+                    />
+                    <m:Link
+                        text="9b88c4b5trial"
+                        press="onNavSubaccount"
+                    />
+                    <m:Link
+                        text="trial"
+                        press="onNavTrial"
+                    />
+                </m:Breadcrumbs>
+                <m:ToolbarSpacer />
+            </m:Toolbar>
+        </m:customHeader>
 
-    >
-<m:Page
-        id="page"
-        
-    >
-    
-    <m:customHeader >
+        <!-- Título e botão Create -->
         <m:Toolbar>
-            <!-- Breadcrumb alinhado à esquerda -->
-            <m:Breadcrumbs>
-                <m:Link text="Trial Home" press="onNavTrialHome" />
-                <m:Link text="9b88c4b5trial" press="onNavSubaccount" />
-                <m:Link text="trial" press="onNavTrial" />
-            </m:Breadcrumbs>
-
-            <!-- Spacer para empurrar o título à direita -->
+            <m:Title
+                text="Subaccount: trial - Users"
+                level="H1"
+                title="grande"
+            />
             <m:ToolbarSpacer />
-
-            <!-- Título -->
-            
+            <m:Button
+                text="Create"
+                type="Emphasized"
+                press="handleCreateUser"
+            />           
+            <m:SearchField
+                width="20%"
+                placeholder="Digite para buscar..."
+                liveChange="onSearch"
+            />
+            <m:Label
+                text="Última atualização:"
+                class="sapUiSmallOpacity"
+            />
+            <m:ComboBox
+                width="150px"
+                selectedKey="Todos"
+            >
+            <c:Item
+                    key="Todos"
+                    text="Todos"
+                />
+                <c:Item
+                    key="Hoje"
+                    text="Hoje"
+                />
+                <c:Item
+                    key="Hoje"
+                    text="Hoje"
+                />
+                <c:Item
+                    key="Essasemana"
+                    text="Essa semana"
+                />
+                <c:Item
+                    key="Essemes"
+                    text="Esse mês"
+                />
+                <c:Item
+                    key="Esseano"
+                    text="Esse ano"
+                />
+            </m:ComboBox>
+            <m:Label
+                text="Não efetuou login:"
+                class="sapUiSmallOpacity"
+            />
+            <m:ComboBox
+                width="150px"
+                selectedKey="Todos"
+            >
+            <c:Item
+                    key="Todos"
+                    text="Todos"
+                />
+                <c:Item
+                    key="Ultimos7Dias"
+                    text="Últimos 7 dias"
+                />
+                <c:Item
+                    key="Ultimos30Dias"
+                    text="Últimos 30 dias"
+                />
+                <c:Item
+                    key="Ultimos180Dias"
+                    text="Últimos 180 dias"
+                />
+                <c:Item
+                    key="Ultimos365Dias"
+                    text="Últimos 365 dias"
+                />
+            </m:ComboBox>
         </m:Toolbar>
-    </m:customHeader >
-        <m:Toolbar>
-        <m:Title text="Subaccount: trial - Users" level="H2" />
-        <m:ToolbarSpacer />
-        <m:Button text="Create" type="Emphasized" press="handleCreateUser" />
-    </m:Toolbar>
 
-    <!-- LINHA DO SEARCHFIELD -->
-    <m:Toolbar>
-        <m:SearchField
-            width="250px"
-            placeholder="Search"
-            liveChange="onSearch"
-        />
-    </m:Toolbar>
-        <Table
-        id="usersTableId"
-            rows="{/Users}"
-            selectionMode="None"
-            rowMode="Auto"
+
+        <m:Table
+            id="usersTable"
+            items="{/Users}"
+            mode="SingleSelectMaster"
+            includeItemInSelection="true"
+            selectionChange="onSelectionChange"
         >
-            
-            <columns>
-                <Column resizable="false">
-                    <m:Label text="ID Usuário" />
-                    <template>
-                        <m:Label text="{ID}" />
-                    </template>
-                </Column>
-                <Column resizable="false">
-                    <m:Label text="Nome do usuário" />
-                    <template>
-                        <m:Label text="{name}" />
-                    </template>
-                </Column>
-                <Column resizable="false">
-                    <m:Label text="E-mail" />
-                    <template>
-                        <m:Label text="{email}" />
-                    </template>
-                </Column>
-                <Column resizable="false">
-                    <m:Label text="Status" />
-                    <template>
-                        <m:Label text="{status}" />
-                    </template>
-                </Column>                
-                <Column
-                visible="{ path: 'user>/scopes', formatter: '.formatter.isUserAllowedToEdit'}"
-                    resizable="false"
-                    width="50px"
+            <m:columns>
+                <m:Column width="100px">
+                    <m:Text text="ID do usuário" />
+                </m:Column>
+                <m:Column width="200px">
+                    <m:Text text="Nome do usuário" />
+                </m:Column>
+                <m:Column width="200px">
+                    <m:Text text="E-mail" />
+                </m:Column>
+                <m:Column width="100px">
+                    <m:Text text="Status" />
+                </m:Column>
+                <m:Column
+                    visible="{ path: 'user>/scopes', formatter: '.formatter.isUserAllowedToEdit'}"
+                    width="80px"
                 >
-                    <m:Label text="" />
-                    <template>
-                        <m:HBox alignItems="Center" justifyContent="Center">
+                    <m:Text text="Ações" />
+                </m:Column>
+            </m:columns>
+
+            <m:items>
+                <m:ColumnListItem type="Navigation">
+                    <m:cells>
+                        <m:Text text="{ID}" />
+                        <m:Text text="{name}" />
+                        <m:Text text="{email}" />
+                        <m:Text text="{status}" />
+                        <m:HBox
+                            alignItems="Center"
+                            justifyContent="Center"
+                        >
                             <c:Icon
                                 size="1rem"
-                                color="#ff0000ff"
+                                color="#0070f0"
+                                press="handleUpdateUser"
+                                src="sap-icon://edit"
+                                class="sapUiTinyMarginEnd"
+                            />
+                            <c:Icon
+                                size="1rem"
+                                color="#ff0000"
                                 press="handleDeleteUser"
                                 src="sap-icon://delete"
                             />
                         </m:HBox>
-                    </template>
-                </Column>
-                <Column
-                visible="{ path: 'user>/scopes', formatter: '.formatter.isUserAllowedToEdit'}"
-                    resizable="false"
-                    width="50px"
-                >
-                    <m:Label text="" />
-                    <template>
-                        <m:HBox alignItems="Center" justifyContent="Center">
-                            <c:Icon
-                                size="1rem"
-                                color="#ff0000ff"
-                                press="handleUpdateUser"
-                                src="sap-icon://edit"
-                            />
-                        </m:HBox>
-                    </template>
-                </Column>
-            </columns>
-        </Table>
+                    </m:cells>
+                </m:ColumnListItem>
+            </m:items>
+        </m:Table>
     </m:Page>
 </mvc:View>

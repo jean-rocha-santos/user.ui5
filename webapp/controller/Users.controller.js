@@ -28,7 +28,117 @@ sap.ui.define(
     return BaseController.extend("com.alfa.user.user.controller.Users", {
       //formatter: formatter,
 
-      onInit() {},
+      onInit() {
+        // Verificar se o modelo está carregado
+        const oModel = this.getView().getModel();
+
+        // Verificar binding da tabela
+        const oTable = this.byId("usersTable");
+
+        if (oTable) {
+          const oBinding = oTable.getBinding("items");
+
+          // Verificar se há dados
+          oTable.attachEventOnce("updateFinished", () => {});
+        }
+      },
+      onSelectionChange(oEvent) {
+        const oSelectedItem = oEvent.getParameter("listItem");
+        if (oSelectedItem) {
+          const sUserId = oSelectedItem.getBindingContext().getProperty("ID");
+          this.navTo(sUserId);
+        }
+      },
+      onSearch(oEvent) {
+        const aFilters = [];
+        const searchField = oEvent.getSource();
+        const value = searchField.getValue();
+
+        if (value && value.length > 0) {
+          const userNameFilter = new Filter(
+            "name",
+            FilterOperator.Contains,
+            value
+          );
+          aFilters.push(userNameFilter);
+        }
+
+
+        const userTable = this.byId("usersTable");
+        const binding = userTable.getBinding("items");
+        binding.filter(aFilters);
+      },
+
+      onClick(oEvent) {
+        debugger;
+        const oSource = oEvent.getSource();
+
+        const oBindingContext = oSource.getBindingContext();
+
+        if (!oBindingContext) {
+          console.error("Binding Context é null/undefined!");
+          return;
+        }
+
+        const sUserId = oBindingContext.getProperty("ID");
+
+        this.navTo(sUserId);
+      },
+
+      navTo(userId) {
+        const oComponent = this.getOwnerComponent();
+
+        const oRouter = oComponent.getRouter();
+
+        if (!oRouter) {
+          console.error("Router não encontrado!");
+          return;
+        }
+
+        oRouter.navTo("RouteUserDetail", {
+          userId: userId,
+        });
+      },
+
+      async getUser() {
+        const oComponent = this.getOwnerComponent();
+        const baseUrl = oComponent
+          .getManifestObject()
+          .resolveUri("user-api/currentUser");
+
+        await fetch(baseUrl)
+          .then((res) => {
+            if (!res.ok) {
+              throw new Error(String(res.status));
+            }
+            return res.json();
+          })
+          .then((data) => {
+            this.setModel(data, "user");
+          })
+          .catch((oError) => {
+            this.setModel({ scopes: ["ADMIN"] }, "user");
+            MessageBox.error("Erro ao buscar informações do usuário!", {
+              details: oError.message,
+            });
+          });
+      },
+      onRowPress: function (oEvent) {
+        const oRowContext = oEvent.getParameter("rowContext");
+        if (!oRowContext) return;
+
+        const oUser = oRowContext.getObject();
+        const sUserId = oUser.ID;
+
+        const oRouter = this.getOwnerComponent().getRouter();
+        oRouter.navTo("RouteUserDetail", {
+          userId: sUserId,
+        });
+
+        // Ajusta o layout do FlexibleColumnLayout
+        const oFlexibleColumnLayout = this.getView().getParent().byId("app");
+        oFlexibleColumnLayout.setLayout("TwoColumnsMidExpanded");
+      },
       handleCreateUser() {
         const oData = {
           name: "",
@@ -122,11 +232,10 @@ sap.ui.define(
         const oData = oEditModel.getData();
 
         const oUpdatedUser = {
-        ID: oData.ID,
-        name: oData.name,
-        email: oData.email
-    };
-
+          ID: oData.ID,
+          name: oData.name,
+          email: oData.email,
+        };
 
         const oModel = this.getModel();
 
@@ -174,27 +283,6 @@ sap.ui.define(
         const dialog = oEvent.getSource().getParent();
         dialog.close();
       },
-
-      //     async getUser() {
-      //     const oComponent = this.getOwnerComponent();
-      //     const baseUrl = oComponent.getManifestObject().resolveUri('user-api/currentUser');
-
-      //     await fetch(baseUrl)
-      //             .then(res => {
-      //                 if(!res.ok) {
-      //                     throw new Error(String(res.status));
-      //                 }
-
-      //                 return res.json();
-      //             }).then((data) => {
-      //                 this.setModel(data, 'user');
-      //             })
-      //             .catch((oError) => {
-      //                 //this.setModel({}, 'user');
-      //                 this.setModel({scopes: ["ADMIN"]}, 'user');
-      //                 MessageBox.error("Erro ao buscar informações do usuário!", {details : oError.message});
-      //             })
-      // }
     });
   }
 );

@@ -1,9 +1,13 @@
-<mvc:View controllerName="com.alfa.user.user.controller.App"
-     displayBlock="true"
+<mvc:View
+    controllerName="com.alfa.user.user.controller.App"
+    displayBlock="true"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
     xmlns:f="sap.f"
-    height="100%"
->
-    <f:FlexibleColumnLayout id="app" />
+    height="100%">
+   
+    <f:FlexibleColumnLayout
+        id="app"
+        layout="{layout>/layout}"
+        stateChange="onStateChanged" />
 </mvc:View>
