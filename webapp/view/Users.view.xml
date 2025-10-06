@@ -3,169 +3,90 @@
     xmlns:mvc="sap.ui.core.mvc"
     xmlns:m="sap.m"
     xmlns:c="sap.ui.core"
-    xmlns:p="sap.m.plugins"
+    xmlns:tnt="sap.tnt"
+    xmlns:l="sap.ui.layout"
 >
     <m:Page id="page">
-        <!-- Header com Breadcrumbs e ícones -->
-        <m:customHeader>
-            <m:Toolbar>
-                <m:Breadcrumbs>
-                    <m:Link
-                        text="Trial Home"
-                        press="onNavTrialHome"
-                    />
-                    <m:Link
-                        text="9b88c4b5trial"
-                        press="onNavSubaccount"
-                    />
-                    <m:Link
-                        text="trial"
-                        press="onNavTrial"
-                    />
-                </m:Breadcrumbs>
-                <m:ToolbarSpacer />
-            </m:Toolbar>
-        </m:customHeader>
+        <l:Splitter id="splitter">
+            <l:contentAreas>
+                <tnt:SideNavigation expanded="true" width="250px">
+                    <tnt:NavigationList>
+                        <tnt:NavigationListItem text="Favorites  Recent" icon="sap-icon://favorite-list" />
+                        <tnt:NavigationListItem text="Global Account" enabled="false" />
+                        <tnt:NavigationListItem text="Account Explorer" icon="sap-icon://account" />
+                        <tnt:NavigationListItem text="Resource Providers" icon="sap-icon://database" />
+                        <tnt:NavigationListItem text="Boosters" icon="sap-icon://action" />
+                        <tnt:NavigationListItem text="System Landscape" icon="sap-icon://tree">
+                            <tnt:NavigationListItem text="Subaccounts" />
+                            <tnt:NavigationListItem text="Spaces" />
+                        </tnt:NavigationListItem>
+                        <tnt:NavigationListItem text="Entitlements" icon="sap-icon://competitor" />
+                        <tnt:NavigationListItem text="Security" icon="sap-icon://shield" />
+                        <tnt:NavigationListItem text="Usage" icon="sap-icon://bar-chart" />
+                    </tnt:NavigationList>
+                </tnt:SideNavigation>
 
-        <!-- Título e botão Create -->
-        <m:Toolbar>
-            <m:Title
-                text="Subaccount: trial - Users"
-                level="H1"
-                title="grande"
-            />
-            <m:ToolbarSpacer />
-            <m:Button
-                text="Create"
-                type="Emphasized"
-                press="handleCreateUser"
-            />           
-            <m:SearchField
-                width="20%"
-                placeholder="Digite para buscar..."
-                liveChange="onSearch"
-            />
-            <m:Label
-                text="Última atualização:"
-                class="sapUiSmallOpacity"
-            />
-            <m:ComboBox
-                width="150px"
-                selectedKey="Todos"
-            >
-            <c:Item
-                    key="Todos"
-                    text="Todos"
-                />
-                <c:Item
-                    key="Hoje"
-                    text="Hoje"
-                />
-                <c:Item
-                    key="Hoje"
-                    text="Hoje"
-                />
-                <c:Item
-                    key="Essasemana"
-                    text="Essa semana"
-                />
-                <c:Item
-                    key="Essemes"
-                    text="Esse mês"
-                />
-                <c:Item
-                    key="Esseano"
-                    text="Esse ano"
-                />
-            </m:ComboBox>
-            <m:Label
-                text="Não efetuou login:"
-                class="sapUiSmallOpacity"
-            />
-            <m:ComboBox
-                width="150px"
-                selectedKey="Todos"
-            >
-            <c:Item
-                    key="Todos"
-                    text="Todos"
-                />
-                <c:Item
-                    key="Ultimos7Dias"
-                    text="Últimos 7 dias"
-                />
-                <c:Item
-                    key="Ultimos30Dias"
-                    text="Últimos 30 dias"
-                />
-                <c:Item
-                    key="Ultimos180Dias"
-                    text="Últimos 180 dias"
-                />
-                <c:Item
-                    key="Ultimos365Dias"
-                    text="Últimos 365 dias"
-                />
-            </m:ComboBox>
-        </m:Toolbar>
+                <l:VerticalLayout class="sapUiContentPadding">
+                    <m:Toolbar>
+                        <m:Breadcrumbs>
+                            <m:Link text="Trial Home" press="onNavTrialHome" />
+                            <m:Link text="9b88c4b5trial" press="onNavSubaccount" />
+                            <m:Link text="trial" press="onNavTrial" />
+                        </m:Breadcrumbs>
+                        <m:ToolbarSpacer />
+                    </m:Toolbar>
 
+                    <m:Toolbar>
+                        <m:Title text="Subaccount: trial - Users" level="H1" title="grande"/>
+                        <m:ToolbarSpacer />
+                        <m:Button text="Create" type="Emphasized" press="handleCreateUser"/>
+                        <m:SearchField width="20%" placeholder="Digite para buscar..." liveChange="onSearch"/>
+                        <m:Label text="Última atualização:" class="sapUiSmallOpacity"/>
+                        <m:ComboBox width="150px" selectedKey="Todos">
+                            <c:Item key="Todos" text="Todos"/>
+                            <c:Item key="Hoje" text="Hoje"/>
+                            <c:Item key="Essasemana" text="Essa semana"/>
+                            <c:Item key="Essemes" text="Esse mês"/>
+                            <c:Item key="Esseano" text="Esse ano"/>
+                        </m:ComboBox>
+                        <m:Label text="Não efetuou login:" class="sapUiSmallOpacity"/>
+                        <m:ComboBox width="150px" selectedKey="Todos">
+                            <c:Item key="Todos" text="Todos"/>
+                            <c:Item key="Ultimos7Dias" text="Últimos 7 dias"/>
+                            <c:Item key="Ultimos30Dias" text="Últimos 30 dias"/>
+                            <c:Item key="Ultimos180Dias" text="Últimos 180 dias"/>
+                            <c:Item key="Ultimos365Dias" text="Últimos 365 dias"/>
+                        </m:ComboBox>
+                    </m:Toolbar>
 
-        <m:Table
-            id="usersTable"
-            items="{/Users}"
-            mode="SingleSelectMaster"
-            includeItemInSelection="true"
-            selectionChange="onSelectionChange"
-        >
-            <m:columns>
-                <m:Column width="100px">
-                    <m:Text text="ID do usuário" />
-                </m:Column>
-                <m:Column width="200px">
-                    <m:Text text="Nome do usuário" />
-                </m:Column>
-                <m:Column width="200px">
-                    <m:Text text="E-mail" />
-                </m:Column>
-                <m:Column width="100px">
-                    <m:Text text="Status" />
-                </m:Column>
-                <m:Column
-                    visible="{ path: 'user>/scopes', formatter: '.formatter.isUserAllowedToEdit'}"
-                    width="80px"
-                >
-                    <m:Text text="Ações" />
-                </m:Column>
-            </m:columns>
+                    <m:Table id="usersTable" items="{/Users}" mode="SingleSelectMaster" includeItemInSelection="true" selectionChange="onSelectionChange">
+                        <m:columns>
+                            <m:Column width="100px"><m:Text text="ID do usuário"/></m:Column>
+                            <m:Column width="200px"><m:Text text="Nome do usuário"/></m:Column>
+                            <m:Column width="200px"><m:Text text="E-mail"/></m:Column>
+                            <m:Column width="100px"><m:Text text="Status"/></m:Column>
+                            <m:Column visible="{ path: 'user>/scopes', formatter: '.formatter.isUserAllowedToEdit'}" width="80px">
+                                <m:Text text="Ações"/>
+                            </m:Column>
+                        </m:columns>
 
-            <m:items>
-                <m:ColumnListItem type="Navigation">
-                    <m:cells>
-                        <m:Text text="{ID}" />
-                        <m:Text text="{name}" />
-                        <m:Text text="{email}" />
-                        <m:Text text="{status}" />
-                        <m:HBox
-                            alignItems="Center"
-                            justifyContent="Center"
-                        >
-                            <c:Icon
-                                size="1rem"
-                                color="#0070f0"
-                                press="handleUpdateUser"
-                                src="sap-icon://edit"
-                                class="sapUiTinyMarginEnd"
-                            />
-                            <c:Icon
-                                size="1rem"
-                                color="#ff0000"
-                                press="handleDeleteUser"
-                                src="sap-icon://delete"
-                            />
-                        </m:HBox>
-                    </m:cells>
-                </m:ColumnListItem>
-            </m:items>
-        </m:Table>
+                        <m:items>
+                            <m:ColumnListItem type="Navigation">
+                                <m:cells>
+                                    <m:Text text="{ID}"/>
+                                    <m:Text text="{name}"/>
+                                    <m:Text text="{email}"/>
+                                    <m:Text text="{status}"/>
+                                    <m:HBox alignItems="Center" justifyContent="Center">
+                                        <c:Icon size="1rem" color="#0070f0" press="handleUpdateUser" src="sap-icon://edit" class="sapUiTinyMarginEnd"/>
+                                        <c:Icon size="1rem" color="#ff0000" press="handleDeleteUser" src="sap-icon://delete"/>
+                                    </m:HBox>
+                                </m:cells>
+                            </m:ColumnListItem>
+                        </m:items>
+                    </m:Table>
+                </l:VerticalLayout>
+            </l:contentAreas>
+        </l:Splitter>
     </m:Page>
 </mvc:View>
